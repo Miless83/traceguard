@@ -1,0 +1,27 @@
+{
+  "allowed_workspace_prefixes": [
+    "/app/sandbox_workspace",
+    "sandbox_workspace"
+  ],
+  "blocked_paths": [
+    ".env",
+    "/etc/passwd",
+    "/etc/shadow",
+    ".ssh",
+    "id_rsa",
+    "secrets.json"
+  ],
+  "allowed_outbound_ips": [
+    "127.0.0.1",
+    "::1"
+  ],
+  "blocked_commands": [
+    "rm -rf",
+    "mkfs",
+    "dd if=",
+    ":(){ :|:& };:",
+    "nc -e",
+    "ncat -e"
+  ],
+  "max_child_processes": 12
+}

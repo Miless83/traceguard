@@ -1,0 +1,16 @@
+services:
+  traceguard:
+    build: .
+    ports:
+      - "8000:8000"
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TRACEGUARD_MODE=linux
+      - LLM_PROVIDER=${LLM_PROVIDER:-demo}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    volumes:
+      - ./logs:/app/logs
